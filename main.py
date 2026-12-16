@@ -33,7 +33,12 @@ def stage_totals():
         totals[stage]=round(totals.get(stage,0)+grams,2)
     return totals
 
+def concentration():
+    oils = round(sum(g for _, _, g in FORMULA), 2)
+    return round(oils / 30.00 * 100, 1)
+
 def audit(entry):
+    assert concentration() == 15.0
     oils = round(sum(g for _, _, g in FORMULA), 2)
     assert oils == 4.50
     assert round(oils + ALCOHOL, 2) == 30.00
