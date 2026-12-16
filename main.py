@@ -27,6 +27,12 @@ def build_entry():
     ]
     return "\n".join(lines)
 
+def stage_totals():
+    totals={}
+    for stage,_,grams in FORMULA:
+        totals[stage]=round(totals.get(stage,0)+grams,2)
+    return totals
+
 def audit(entry):
     oils = round(sum(g for _, _, g in FORMULA), 2)
     assert oils == 4.50
